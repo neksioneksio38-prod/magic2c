@@ -1,8 +1,8 @@
-name: Build Mod
+name: Build JAR
 on:
+  workflow_dispatch:
   push:
     branches: [ "**" ]
-  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,8 +12,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: chmod +x gradlew && ./gradlew build
+      - run: chmod +x ./gradlew && ./gradlew remapJar --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: magic2c-jar
-          path: build/libs/*.jar
+          name: mod-jar
+          path: build/libs/*-remapped.jar
